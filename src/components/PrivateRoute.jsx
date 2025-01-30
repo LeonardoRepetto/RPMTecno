@@ -2,7 +2,7 @@
 import React from 'react';
 import { Route, Navigate } from 'react-router-dom';
 import { useAuth } from './AuthContext';
-
+import config from '../config';
 const PrivateRoute = ({ element, ...props }) => {
   const { isAuthenticated } = useAuth();
 

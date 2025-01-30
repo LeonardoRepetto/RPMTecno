@@ -5,7 +5,7 @@ import {Box, Paper,Button, FormControl, Grid, IconButton, InputAdornment, InputL
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from './AuthContext';
-
+import config from '../config';
 
 const LoginForm = () => {
   const [CI, setCI] = useState('');
@@ -28,7 +28,7 @@ const LoginForm = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/usuario');
+        const response = await axios.get(`${config.apiUrl}/usuario`);
         setUsuarios(response.data);
         const listaUsuario = response.data;
         console.log('ListaUsuarios', listaUsuario);
@@ -57,7 +57,7 @@ const LoginForm = () => {
 
   try {
     // Realiza la solicitud para actualizar los datos del cliente en el servidor
-    const response = await axios.get(`https://apirpmtecnodeploy.azurewebsites.net/api/usuario/${CI}`);
+    const response = await axios.get(`${config.apiUrl}/usuario/${CI}`);
     const usuario = response.data;
     console.log('Usuario.CI:', usuario.CI);
     console.log('Usuario.Pass:', usuario.Pass);

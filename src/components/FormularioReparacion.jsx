@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Autocomplete, Button, Container, MenuItem, TextField, Typography } from '@mui/material';
-
+import config from '../config';
 
 export default function FormularioReparacion() { 
   
@@ -35,21 +35,21 @@ export default function FormularioReparacion() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/cliente');
+        const response = await axios.get(`${config.apiUrl}/cliente`);
         console.log('Clientes desde la API:', response.data);
 
         const formattedClientes = response.data.map((cliente) => ({ label: cliente.Nombre + ' ' + cliente.Apellido, value: cliente.CI }));
         console.log('Clientes formateados:', formattedClientes);
 
-        const responseServicios = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/servicio');
+        const responseServicios = await axios.get(`${config.apiUrl}/servicio`);
         setServicios(responseServicios.data);
 
         setClientes(formattedClientes);
 
-        const tecnicosResponse = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/empleado');
+        const tecnicosResponse = await axios.get(`${config.apiUrl}/empleado`);
         setTecnicos(tecnicosResponse.data);
 
-        const tipoServicioResponse = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/tiposervicio');
+        const tipoServicioResponse = await axios.get(`${config.apiUrl}/tiposervicio`);
         setTipoServicios(tipoServicioResponse.data);
 
       } catch (error) {
@@ -86,7 +86,7 @@ const handleSubmit = async (e) => {
   } = formData;
 
   try {
-    const response = await axios.post('https://apirpmtecnodeploy.azurewebsites.net/api/servicio', {
+    const response = await axios.post(`${config.apiUrl}/servicio`, {
       numeroOrden,
       ciCliente,
       tipoEquipo,
@@ -254,6 +254,6 @@ const handleSubmit = async (e) => {
     </form>
     </Container>
   );
-};
+}
 
 

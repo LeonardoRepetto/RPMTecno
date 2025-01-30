@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import {Button, Container, TextField, Typography } from '@mui/material';
-
+import config from '../config';
 export default function FormularioCliente() {
   const [clientes, setClientes] = useState([]);
   const [errorClienteExistente,setErrorClienteExistente] = useState(false);
@@ -21,7 +21,7 @@ export default function FormularioCliente() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/cliente');
+        const response = await axios.get(`${config.apiUrl}/cliente`);
         setClientes(response.data);
         
       } catch (error) {
@@ -89,7 +89,7 @@ export default function FormularioCliente() {
     }
 
     try {
-      const response = await axios.post('https://apirpmtecnodeploy.azurewebsites.net/api/cliente', {
+      const response = await axios.post(`${config.apiUrl}/cliente`, {
         CI,
         Nombre,
         Apellido,
@@ -178,6 +178,6 @@ export default function FormularioCliente() {
       </form>
     </Container>
   );
-};
+}
 
 

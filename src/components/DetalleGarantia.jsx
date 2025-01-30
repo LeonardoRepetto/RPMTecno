@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Alert, Button, Container, MenuItem, TextField, Typography } from '@mui/material';
+import config from '../config';
 
 export default function FormularioGarantia() {
   const [garantias, setGarantias] = useState([]);
@@ -17,7 +18,7 @@ export default function FormularioGarantia() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/garantia');
+        const response = await axios.get(`${config.apiUrl}/garantia`);
         setGarantias(response.data);
         console.log(garantias)
         
@@ -46,7 +47,7 @@ export default function FormularioGarantia() {
 
     try {
 
-      const response = await axios.post('https://apirpmtecnodeploy.azurewebsites.net/api/garantia', {
+      const response = await axios.post(`${config.apiUrl}/garantia`, {
         NumeroOrden,
         FechaInicio,
         FechaFinal,
@@ -99,6 +100,6 @@ export default function FormularioGarantia() {
       </form>
     </Container>
   );
-};
+}
 
 

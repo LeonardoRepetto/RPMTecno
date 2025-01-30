@@ -5,7 +5,7 @@ import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 import {Paper, Table, TableBody, TableContainer, TableHead, TableRow, Button,OutlinedInput, InputAdornment, Typography, Container} from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
-
+import config from '../config';
 export default function Clientes() {
 
 const [clientes, setClientes] = useState([]);
@@ -14,7 +14,7 @@ const [clienteBuscado, setclienteBuscado] = useState('');
 useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/cliente');
+        const response = await axios.get(`${config.apiUrl}/cliente`);
         setClientes(response.data);
       } catch (error) {
         console.error('Error al obtener la lista de clientes', error);

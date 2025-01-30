@@ -6,7 +6,7 @@ import {Paper, Table, TableBody, TableContainer, TableHead, TableRow, Button,Out
 import SearchIcon from '@mui/icons-material/Search';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import DeleteIcon from '@mui/icons-material/Delete';
-
+import config from '../config';
 const ListaEmpleados = () => {
   const [empleados, setEmpleados] = useState([]);
   const [tecnicoBuscado, setTecnicoBuscado] = useState('');
@@ -14,7 +14,7 @@ const ListaEmpleados = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/empleado');
+        const response = await axios.get(`${config.apiUrl}/empleado`);
         setEmpleados(response.data);
       } catch (error) {
         console.error('Error al obtener la lista de empleados', error);
@@ -32,7 +32,7 @@ const ListaEmpleados = () => {
   const handleDelete = (IdEmpleado) => {
     if (window.confirm("¿Seguro que deseas eliminar este registro?")) {
       axios
-        .delete(`https://apirpmtecnodeploy.azurewebsites.net/api/empleado/${IdEmpleado}`)
+        .delete(`${config.apiUrl}/empleado/${IdEmpleado}`)
         .then((response) => {
           console.log("Registro eliminado con éxito.");
           setEmpleados(empleados.filter(empleado => empleado.IdEmpleado !== IdEmpleado));

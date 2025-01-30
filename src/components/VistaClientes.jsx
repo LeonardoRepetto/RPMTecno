@@ -4,7 +4,7 @@ import { styled } from '@mui/material/styles';
 import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 import { Box, Container, IconButton, InputAdornment,Modal, OutlinedInput, Table, TableBody, TableContainer, TableHead, TableRow, TextField, Typography } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
-
+import config from '../config';
 
 
 
@@ -25,16 +25,16 @@ export default function VistaClientes() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/servicio');
+        const response = await axios.get(`${config.apiUrl}/servicio`);
         setServicios(response.data);
 
-        const estadosResponse = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/estadoservicio');
+        const estadosResponse = await axios.get(`${config.apiUrl}/estadoservicio`);
         setEstados(estadosResponse.data);
 
-        const tiposSResponse = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/tiposervicio');
+        const tiposSResponse = await axios.get(`${config.apiUrl}/tiposervicio`);
         setTiposServicios(tiposSResponse.data);
 
-        const tecnicosResponse = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/empleado');
+        const tecnicosResponse = await axios.get(`${config.apiUrl}/empleado`);
         setTecnicos(tecnicosResponse.data);
 
 

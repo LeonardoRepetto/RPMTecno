@@ -13,7 +13,7 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
-
+import config from '../config';
 
 
 
@@ -42,21 +42,21 @@ export default function ListaServicios() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/servicio');
+        const response = await axios.get(`${config.apiUrl}/servicio`);
         setServicios(response.data);
         console.log(response.data);
 
-        const estadosResponse = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/estadoservicio');
+        const estadosResponse = await axios.get(`${config.apiUrl}/estadoservicio`);
         setEstados(estadosResponse.data);
 
-        const tiposSResponse = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/tiposervicio');
+        const tiposSResponse = await axios.get(`${config.apiUrl}/tiposervicio`);
         setTiposServicios(tiposSResponse.data);
 
-        const tecnicosResponse = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/empleado');
+        const tecnicosResponse = await axios.get(`${config.apiUrl}/empleado`);
         setTecnicos(tecnicosResponse.data);
         
 
-        const clientesResponse = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/cliente');
+        const clientesResponse = await axios.get(`${config.apiUrl}/cliente`);
         setClientes(clientesResponse.data);
 
       } catch (error) {
@@ -105,7 +105,7 @@ export default function ListaServicios() {
         FechaFinalizado: ' '
       };
       
-      await axios.put(`https://apirpmtecnodeploy.azurewebsites.net/api/servicio/ModificarEstado/${id}`, data);
+      await axios.put(`${config.apiUrl}/servicio/ModificarEstado/${id}`, data);
       
       
       setServicios((prevServicios) => {
@@ -183,7 +183,7 @@ export default function ListaServicios() {
   const handleDelete = (NumeroOrden) => {
     if (window.confirm("¿Seguro que deseas eliminar este registro?")) {
       axios
-        .delete(`https://apirpmtecnodeploy.azurewebsites.net/api/servicio/${NumeroOrden}`)
+        .delete(`${config.apiUrl}/servicio/${NumeroOrden}`)
         .then((response) => {
           console.log("Registro eliminado con éxito.");
           setServicios(servicios.filter(servicio => servicio.NumeroOrden !== NumeroOrden));

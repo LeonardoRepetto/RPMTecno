@@ -6,7 +6,7 @@ import {Paper, Table, TableBody, TableContainer, TableHead, TableRow, Button,Out
 import SearchIcon from '@mui/icons-material/Search';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import DeleteIcon from '@mui/icons-material/Delete';
-
+import config from '../config';
 const ListaTipoServicios = () => {
   const [tipoServicios, setTipoServicios] = useState([]);
   const [tipoBuscado, setTipoBuscado] = useState('');
@@ -14,7 +14,7 @@ const ListaTipoServicios = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/tiposervicio');
+        const response = await axios.get(`${config.apiUrl}/tiposervicio`);
         setTipoServicios(response.data);
       } catch (error) {
         console.error('Error al obtener la lista de servicios', error);
@@ -32,7 +32,7 @@ const ListaTipoServicios = () => {
   const handleDelete = (IdTipoServicio) => {
     if (window.confirm("¿Seguro que deseas eliminar este registro?")) {
       axios
-        .delete(`https://apirpmtecnodeploy.azurewebsites.net/api/tiposervicio/${IdTipoServicio}`)
+        .delete(`${config.apiUrl}/tiposervicio/${IdTipoServicio}`)
         .then((response) => {
           console.log("Registro eliminado con éxito.");
           setTipoServicios(tipoServicios.filter(tipo => tipo.IdTipoServicio !== IdTipoServicio));

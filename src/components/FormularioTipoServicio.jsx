@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import {Button, Container, TextField, Typography } from '@mui/material';
-
+import config from '../config';
 export default function FormularioTipoServicio() {
   const [tipoServicios, setTipoServicios] = useState([]);
 
@@ -15,7 +15,7 @@ export default function FormularioTipoServicio() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/tiposervicio');
+        const response = await axios.get(`${config.apiUrl}/tiposervicio`);
         setTipoServicios(response.data);
         
       } catch (error) {
@@ -42,7 +42,7 @@ export default function FormularioTipoServicio() {
     const { IdTipoServicio, NombreServicio} = formData;
 
     try {
-      const response = await axios.post('https://apirpmtecnodeploy.azurewebsites.net/api/tiposervicio', {
+      const response = await axios.post(`${config.apiUrl}/tiposervicio`, {
         IdTipoServicio,
         NombreServicio
       });
@@ -75,6 +75,6 @@ export default function FormularioTipoServicio() {
       </form>
     </Container>
   );
-};
+}
 
 

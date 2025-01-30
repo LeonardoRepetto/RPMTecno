@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import {Button, Container, TextField, Typography } from '@mui/material';
-
+import config from '../config';
 export default function FormularioEmpleado() {
   const [empleados, setEmpleados] = useState([]);
 
@@ -15,7 +15,7 @@ export default function FormularioEmpleado() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/empleado');
+        const response = await axios.get(`${config.apiUrl}/empleado`);
         setEmpleados(response.data);
         
       } catch (error) {
@@ -41,7 +41,7 @@ export default function FormularioEmpleado() {
     const { IdEmpleado, NombreEmpleado} = formData;
 
     try {
-      const response = await axios.post('https://apirpmtecnodeploy.azurewebsites.net/api/empleado', {
+      const response = await axios.post(`${config.apiUrl}/empleado`, {
         IdEmpleado,
         NombreEmpleado
       });
@@ -74,6 +74,6 @@ export default function FormularioEmpleado() {
       </form>
     </Container>
   );
-};
+}
 
 

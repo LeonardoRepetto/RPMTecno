@@ -1,10 +1,9 @@
-const URL = "https://apirpmtecnodeploy.azurewebsites.net/api";
-
+import config from '../config';
 
 const postServicios = async(NumeroOrden,CICliente, Modelo,TipoEquipo,TipoServicio,TrabajoARealizar,Tecnico,PrecioReparacion,FechaRecibido,FechaFinalizado,Nota,IdEstado) => {
     try {
       // promesa del fetch
-      const response = await fetch(`${URL}/servicios`, {
+      const response = await fetch(`${config.apiUrl}/servicios`, {
         method: 'POST',
         headers: {
           'Content-type': 'application/json',

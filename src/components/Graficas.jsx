@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Typography } from '@mui/material';
-
+import config from '../config';
 export default function Graficas() {
   const [tecnicos, setTecnicos] = useState([]);
 
@@ -10,11 +10,11 @@ export default function Graficas() {
     const fetchData = async () => {
       try {
         // Obtener datos de servicios
-        const responseServicios = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/servicio');
+        const responseServicios = await axios.get(`${config.apiUrl}/servicio`);
         const servicios = responseServicios.data;
 
         // Obtener datos de técnicos
-        const responseTecnicos = await axios.get('https://apirpmtecnodeploy.azurewebsites.net/api/empleado');
+        const responseTecnicos = await axios.get(`${config.apiUrl}/empleado`);
         const tecnicos = responseTecnicos.data;
 
         // Agrupar y contar la cantidad de reparaciones por técnico
