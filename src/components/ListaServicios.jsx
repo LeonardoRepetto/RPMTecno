@@ -14,6 +14,7 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
 import config from '../config';
+import { WhatsApp } from '@mui/icons-material';
 
 
 
@@ -223,6 +224,11 @@ export default function ListaServicios() {
  
     console.log('Mostrar detalles del servicio:', servicio);
   };
+  const enviarWhatsApp = (servicio) => {
+ 
+    let url = `https://web.whatsapp.com/send?phone=${servicio.Telefono}`;
+    window.open(url);
+  };
 
   const styleModal = {
     position: 'absolute',
@@ -388,11 +394,16 @@ export default function ListaServicios() {
                   <IconButton onClick={() => mostrarDetallesServicio(servicio)}>
                     <SearchIcon sx={{ paddingRight: '2px' }} />
                   </IconButton>
-                  <Link to={`/detalleServicio/${servicio.NumeroOrden}`}>
+                <Link to={`/detalleServicio/${servicio.NumeroOrden}`}>
                   <IconButton>                 
                     <EditIcon onClick={() => editarServicio(servicio)} sx={{ paddingRight: '2px' }} />
                   </IconButton>
-                </Link>                  
+                </Link>
+                <Link>
+                  <IconButton>                 
+                    <WhatsApp onClick={() => enviarWhatsApp(servicio)} sx={{ paddingRight: '2px' }} />
+                  </IconButton>
+                </Link>                   
                   <IconButton onClick={() => handleDelete(servicio.NumeroOrden)}>
                     <DeleteIcon />
                   </IconButton>
