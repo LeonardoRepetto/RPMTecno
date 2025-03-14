@@ -159,8 +159,8 @@ export default function ListaServicios() {
   } else {
     resultado = servicios.filter((dato) =>
       dato.NumeroOrden.toString().includes(ordenBuscado) ||
-      dato.CICliente.toString().includes(ordenBuscado)
-
+      dato.CICliente.toString().includes(ordenBuscado)||
+      dato.NombreCliente.toString().toLowerCase().includes(ordenBuscado.toLowerCase())
     )
   }
 
@@ -350,6 +350,7 @@ export default function ListaServicios() {
           <TableRow >
             <StyledTableCell>Número de Orden</StyledTableCell>
             <StyledTableCell>Cliente</StyledTableCell>
+            <StyledTableCell>Nombre</StyledTableCell>
             <StyledTableCell>Trabajo a Realizar</StyledTableCell>
             <StyledTableCell>Fecha Recibido</StyledTableCell>
             <StyledTableCell>Técnico</StyledTableCell>
@@ -363,6 +364,7 @@ export default function ListaServicios() {
             <StyledTableRow key={servicio.NumeroOrden}>
               <StyledTableCell >{servicio.NumeroOrden}</StyledTableCell >
               <StyledTableCell >{servicio.CICliente}</StyledTableCell >
+              <StyledTableCell >{servicio.NombreCliente}</StyledTableCell >
               <StyledTableCell >{servicio.TrabajoARealizar}</StyledTableCell >
               <StyledTableCell >{servicio.FechaRecibido}</StyledTableCell >
               <StyledTableCell >{servicio.Tecnico && tecnicos.find((empleado) => empleado.IdEmpleado === servicio.Tecnico)?.NombreEmpleado}</StyledTableCell >
@@ -412,6 +414,12 @@ export default function ListaServicios() {
             readOnly: true,
           }} sx={{ mr: 20, mb: 2 }} />
                       <TextField label='Cliente' defaultValue={servicioSeleccionado.CICliente} size="small" variant="standard" InputProps={{
+            readOnly: true,
+          }} sx={{ mb: 2 }} />
+           <TextField label='Nombre Cliente' defaultValue={servicioSeleccionado.NombreCliente} size="small" variant="standard" InputProps={{
+            readOnly: true,
+          }} sx={{ mr: 20, mb: 2}} />
+           <TextField label='Teléfono Cliente' defaultValue={servicioSeleccionado.Telefono} size="small" variant="standard" InputProps={{
             readOnly: true,
           }} sx={{ mb: 2 }} />
                       <TextField label='Tipo de Equipo' defaultValue={servicioSeleccionado.TipoEquipo} size="small" variant="standard" InputProps={{
