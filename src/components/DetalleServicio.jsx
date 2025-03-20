@@ -77,18 +77,19 @@ export default function DetalleServicio() {
   
   return(
     <>
-      <Typography variant='h4' sx={{mb:2}}>Detalles Orden</Typography>
       {detalleServicio ? (
         <Container>
+          <Typography variant='h4' sx={{mb:2}}>Detalles Orden</Typography>
           <Grid container spacing={2}>
-            <Grid item xs={6}>
-          
+            <Grid item xs={12} sm={6}>          
           <TextField
             label="Número de Orden"
             name="NumeroOrden"
             value={formulario.NumeroOrden}
             onChange={handleInputChange}
             disabled={true}
+            sx={{ mb: 2, mr:3 }}
+            fullWidth
           />
           
           
@@ -98,6 +99,8 @@ export default function DetalleServicio() {
             value={formulario.CICliente}
             onChange={handleInputChange}
             disabled={!editando}
+            sx={{ mb: 2, mr:3 }}
+            fullWidth
           />
           
           <TextField
@@ -106,6 +109,8 @@ export default function DetalleServicio() {
             value={formulario.TipoEquipo}
             onChange={handleInputChange}
             disabled={!editando}
+            sx={{ mb: 2, mr:3 }}
+            fullWidth
           />
          
           <TextField
@@ -114,6 +119,8 @@ export default function DetalleServicio() {
             value={formulario.Modelo}
             onChange={handleInputChange}
             disabled={!editando}
+            sx={{ mb: 2 }}
+            fullWidth
           />
           
           <TextField
@@ -122,10 +129,12 @@ export default function DetalleServicio() {
             value={formulario.TrabajoARealizar}
             onChange={handleInputChange}
             disabled={!editando}
+            sx={{ mb: 2 }}
+            fullWidth
           />
           
           </Grid>
-          <Grid item xs={6}>
+          <Grid item xs={12} sm={6}>
           
           <TextField
             label="Tipo de Servicio"
@@ -133,6 +142,8 @@ export default function DetalleServicio() {
             value={formulario.TipoServicio}
             onChange={handleInputChange}
             disabled={!editando}
+            sx={{ mb: 2, mr:3 }} 
+            fullWidth           
           />
           
           <TextField
@@ -141,40 +152,36 @@ export default function DetalleServicio() {
             value={formulario.FechaRecibido}
             onChange={handleInputChange}
             disabled={!editando}
+            sx={{ mb: 2, mr:3 }}
+            fullWidth
           />
-          
-          {/* <TextField
+		  
+		      <TextField
             label="Técnico"
             name="Tecnico"
             value={formulario.NombreTecnico}
-            onChange={handleInputChange}
+            onChange={(e) => {
+              // Encuentra el técnico seleccionado
+              const selectedTecnico = tecnicos.find(tecnico => tecnico.NombreEmpleado === e.target.value);
+
+              // Actualiza tanto el IdEmpleado como el NombreEmpleado en el formulario
+              setFormulario((prevFormulario) => ({
+                ...prevFormulario,
+                Tecnico: selectedTecnico ? selectedTecnico.IdEmpleado : '', // Actualiza el IdEmpleado
+                NombreTecnico: selectedTecnico ? selectedTecnico.NombreEmpleado : '', // Actualiza el NombreEmpleado
+              }));
+            }}
             disabled={!editando}
-          /> */}
-     <TextField
-        label="Técnico"
-        name="Tecnico"
-        value={formulario.NombreTecnico} // El value debe ser NombreTecnico
-        onChange={(e) => {
-          // Encuentra el técnico seleccionado
-          const selectedTecnico = tecnicos.find(tecnico => tecnico.NombreEmpleado === e.target.value);
-
-          // Actualiza tanto el IdEmpleado como el NombreEmpleado en el formulario
-          setFormulario((prevFormulario) => ({
-            ...prevFormulario,
-            Tecnico: selectedTecnico ? selectedTecnico.IdEmpleado : '', // Actualiza el IdEmpleado
-            NombreTecnico: selectedTecnico ? selectedTecnico.NombreEmpleado : '', // Actualiza el NombreEmpleado
-          }));
-        }}
-        disabled={!editando}
-        select={editando} // Esto convierte el TextField en un Select cuando editando es verdadero
-      >
-        {tecnicos.map((tecnico) => (
-          <MenuItem key={tecnico.IdEmpleado} value={tecnico.NombreEmpleado}>
-            {tecnico.NombreEmpleado}
-          </MenuItem>
-        ))}
-      </TextField>
-
+            select={editando} 
+            sx={{ mb: 2, mr:3 }}
+            fullWidth
+          >
+            {tecnicos.map((tecnico) => (
+              <MenuItem key={tecnico.IdEmpleado} value={tecnico.NombreEmpleado}>
+                {tecnico.NombreEmpleado}
+              </MenuItem>
+            ))}
+          </TextField>
         
           <TextField
             label="Precio"
@@ -182,6 +189,8 @@ export default function DetalleServicio() {
             value={formulario.PrecioReparacion}
             onChange={handleInputChange}
             disabled={!editando}
+            sx={{ mb: 2}}
+            fullWidth
           />
          
           <TextField
@@ -190,6 +199,8 @@ export default function DetalleServicio() {
             value={formulario.Nota}
             onChange={handleInputChange}
             disabled={!editando}
+            sx={{ mb: 2}}
+            fullWidth
           />
          
           </Grid>
