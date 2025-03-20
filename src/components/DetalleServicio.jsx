@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useParams } from 'react-router-dom';
-import { Button, Container, Grid, TextField, Typography } from "@mui/material";
+import { Button, Container, Grid, MenuItem, TextField, Typography } from "@mui/material";
 import config from '../config';
 
 export default function DetalleServicio() {
-
+  const [tecnicos, setTecnicos] = useState([]);
   const { NumeroOrden } = useParams();
   const [detalleServicio, setDetalleServicio] = useState(null);
   const [editando, setEditando] = useState(false);
@@ -19,6 +19,7 @@ export default function DetalleServicio() {
     FechaRecibido: '',
     FechaFinalizado: '',
     Tecnico: '',
+    NombreTecnico: '',
     PrecioReparacion:'',
     IdEstado:'',
     Nota:''
@@ -33,6 +34,9 @@ export default function DetalleServicio() {
         // También actualiza el estado del formulario con los datos del cliente
         setFormulario(response.data);
         console.log(response);
+
+        const tecnicosResponse = await axios.get(`${config.apiUrl}/empleado`);
+        setTecnicos(tecnicosResponse.data);
       } catch (error) {
         console.error('Error al obtener los detalles del servicio', error);
       }
@@ -41,6 +45,9 @@ export default function DetalleServicio() {
     if (NumeroOrden) {
       fetchDetalleServicio();
     }
+
+
+
   }, [NumeroOrden]);
  
   const handleInputChange = (e) => {
@@ -136,13 +143,38 @@ export default function DetalleServicio() {
             disabled={!editando}
           />
           
-          <TextField
+          {/* <TextField
             label="Técnico"
             name="Tecnico"
-            value={formulario.Tecnico}
+            value={formulario.NombreTecnico}
             onChange={handleInputChange}
             disabled={!editando}
-          />
+          /> */}
+     <TextField
+        label="Técnico"
+        name="Tecnico"
+        value={formulario.NombreTecnico} // El value debe ser NombreTecnico
+        onChange={(e) => {
+          // Encuentra el técnico seleccionado
+          const selectedTecnico = tecnicos.find(tecnico => tecnico.NombreEmpleado === e.target.value);
+
+          // Actualiza tanto el IdEmpleado como el NombreEmpleado en el formulario
+          setFormulario((prevFormulario) => ({
+            ...prevFormulario,
+            Tecnico: selectedTecnico ? selectedTecnico.IdEmpleado : '', // Actualiza el IdEmpleado
+            NombreTecnico: selectedTecnico ? selectedTecnico.NombreEmpleado : '', // Actualiza el NombreEmpleado
+          }));
+        }}
+        disabled={!editando}
+        select={editando} // Esto convierte el TextField en un Select cuando editando es verdadero
+      >
+        {tecnicos.map((tecnico) => (
+          <MenuItem key={tecnico.IdEmpleado} value={tecnico.NombreEmpleado}>
+            {tecnico.NombreEmpleado}
+          </MenuItem>
+        ))}
+      </TextField>
+
         
           <TextField
             label="Precio"
