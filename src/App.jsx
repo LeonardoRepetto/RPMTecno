@@ -18,6 +18,7 @@ import ListaTipoServicios from './components/ListaTipoServicios';
 import FormularioTipoServicio from './components/FormularioTipoServicio';
 import Graficas from './components/Graficas';
 import VistaClientes from './components/VistaClientes';
+import DetalleCliente from './components/DetalleCliente';
 
 
 
@@ -33,6 +34,7 @@ export default function App(){
         <Route path='/formularioOrden'element={<ProtectedRoute element={<FormularioReparacion />} />}/>  
         <Route path="/clientes" element={<ProtectedRoute element={<ListaClientes />} />}/> 
         <Route path='/formularioCliente'element={<ProtectedRoute element={<FormularioCliente />} />}/>
+        <Route path='/detalleCliente/:CI' element={<ProtectedRoute element={<DetalleCliente />} />} />
         <Route path='/empleados'element={<ProtectedRoute element={<ListaEmpleados />} />}/>
         <Route path='/formularioEmpleado'element={<ProtectedRoute element={<FormularioEmpleado />} />}/>
         <Route path='/detalleServicio/:NumeroOrden' element={<ProtectedRoute element={<DetalleServicio />} />} />

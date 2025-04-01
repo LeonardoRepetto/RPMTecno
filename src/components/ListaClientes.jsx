@@ -2,10 +2,12 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { styled } from '@mui/material/styles';
 import TableCell, { tableCellClasses } from '@mui/material/TableCell';
-import {Paper, Table, TableBody, TableContainer, TableHead, TableRow, Button,OutlinedInput, InputAdornment, Typography, Container} from '@mui/material';
+import {Paper, Table, TableBody, TableContainer, TableHead, TableRow, Button,OutlinedInput, InputAdornment, Typography, Container, Box, IconButton} from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
+import EditIcon from '@mui/icons-material/Edit';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import config from '../config';
+import { Link } from 'react-router-dom';
 export default function Clientes() {
 
 const [clientes, setClientes] = useState([]);
@@ -29,6 +31,11 @@ useEffect(() => {
     setclienteBuscado(e.target.value)
     console.log(e)
   }
+
+  const editarCliente = (cliente) => {
+ 
+    console.log('Mostrar detalles del cliente:', cliente);
+  };
 
   //Metodo de filtrado
     let resultado = []
@@ -83,7 +90,8 @@ useEffect(() => {
             <StyledTableCell>Nombre</StyledTableCell>
             <StyledTableCell>Apellido</StyledTableCell>
             <StyledTableCell>Teléfono</StyledTableCell>
-            <StyledTableCell>E-mail</StyledTableCell>            
+            <StyledTableCell>E-mail</StyledTableCell>    
+            <StyledTableCell>Acciones</StyledTableCell>        
           </TableRow>
         </TableHead>
         <TableBody>
@@ -95,10 +103,19 @@ useEffect(() => {
               <StyledTableCell >{cliente.Telefono}</StyledTableCell >
               <StyledTableCell >{cliente.Mail}</StyledTableCell >
               {/* <TableCell >
-                <Button onClick={() => mostrarDetalleServicio(servicio.NumeroOrden)}>
+                <Button onClick={() => mostrarDetalleCliente(cliente.CI)}>
                   Ver Detalles
                 </Button>
               </TableCell > */}
+              <StyledTableCell>
+                <Box>
+                <Link to={`/detalleCliente/${cliente.CI}`}>
+                  <IconButton>                 
+                    <EditIcon onClick={() => editarCliente(cliente)} sx={{ paddingRight: '2px' }} />
+                  </IconButton>
+                </Link>
+                </Box>
+              </StyledTableCell>
             </StyledTableRow>
           ))}
         </TableBody>
