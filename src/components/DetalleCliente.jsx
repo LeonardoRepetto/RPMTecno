@@ -36,8 +36,7 @@ export default function DetalleCliente() {
   }, [CI]);
 
   useEffect(() => {
-    // Determinar si es persona o empresa basado en RUT y RazonSocial
-    if (formData.RUT && formData.RazonSocial) {
+    if ((formData.RUT && formData.RazonSocial) || (tipoCliente=='empresa')) {
       setTipoCliente('empresa');
     } else {
       setTipoCliente('persona');

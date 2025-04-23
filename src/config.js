@@ -1,6 +1,6 @@
 const environments  = {
-    development: "https://localhost:44376/api",
-    production: "https://apirpmtecnodeploy.azurewebsites.net/api",
+    development: "https://web-api-rpm.azurewebsites.net/api",
+    production: "https://web-api-rpm.azurewebsites.net/api",
 };
 const config = {
     apiUrl: environments.development,
