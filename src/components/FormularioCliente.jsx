@@ -14,12 +14,12 @@ export default function FormularioCliente() {
 
   const [formData, setFormData] = useState({
     CI: '',
+    RUT: '', 
+    RazonSocial: '', 
     Nombre: '',
     Apellido: '',
     Telefono: '',
     Mail: '',
-    RUT: '', 
-    RazonSocial: '', 
   });
 
   useEffect(() => {
@@ -80,6 +80,8 @@ export default function FormularioCliente() {
     try {
       const clienteData = {
         CI,
+        RUT,
+        RazonSocial,
         Nombre,
         Apellido,
         Telefono,

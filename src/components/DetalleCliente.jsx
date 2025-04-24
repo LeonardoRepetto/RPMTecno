@@ -10,12 +10,12 @@ export default function DetalleCliente() {
   const [editando, setEditando] = useState(false);
   const [formData, setFormData] = useState({
     CI: '',
+    RUT: '', 
+    RazonSocial: '', 
     Nombre: '',
     Apellido: '',
     Telefono: '',
     Mail: '',
-    RUT: '', 
-    RazonSocial: '', 
   });
   const [tipoCliente, setTipoCliente] = useState('persona');
   
