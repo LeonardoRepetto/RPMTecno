@@ -57,7 +57,7 @@ export default function VistaClientes() {
   // Buscar servicios por cédula
   useEffect(() => {
     const cedula = ordenBuscado.trim();
-    if (cedula.length < 7 || cedula.length > 8) {
+    if (cedula.length < 3 || cedula.length > 8) {
       setServicios([]);
       return;
     }
