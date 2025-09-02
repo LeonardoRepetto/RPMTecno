@@ -16,6 +16,7 @@ import DialogTitle from '@mui/material/DialogTitle';
 import config from '../config';
 import PrintIcon from '@mui/icons-material/Print';
 import { WhatsApp } from '@mui/icons-material';
+import Pagination from '@mui/material/Pagination';
 
 
 
@@ -31,6 +32,8 @@ export default function ListaServicios() {
   const [estadoFiltrado, setEstadoFiltrado] = useState('');
   const [tecnicoFiltrado, setTecnicoFiltrado] = useState('');
   const [numeroCliente, setNumeroCliente] = useState('');
+  const [tipoEquipoFiltrado, setTipoEquipoFiltrado] = useState('');
+  const [idEstadoFiltrado, setIdEstadoFiltrado] = useState('');
   const [servicioSeleccionado, setServicioSeleccionado] = useState(null)
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
@@ -38,15 +41,32 @@ export default function ListaServicios() {
   const [openDialogo, setOpenDialogo] = React.useState(false);
   const handleOpenDialogo = () => setOpenDialogo(true);
  
-  
+  // PAGINACIÓN
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
 
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get(`${config.apiUrl}/servicio`);
-        setServicios(response.data);
-        console.log(response.data);
+        // Envío filtros en el body usando POST, asegurando mayúsculas según DTO
+        const filtros = {
+          Page: page, // DTO espera 'Page'
+          Limit: 10,
+          NumeroOrden: ordenBuscado,
+          TipoServicio: tipoServicioFiltrado,
+          FechaRecibido: fechaRecibidoFiltrado ? new Date(fechaRecibidoFiltrado).toISOString().split('T')[0] : null,
+          Estado: estadoFiltrado,
+          Tecnico: tecnicoFiltrado,
+          TipoEquipo: tipoEquipoFiltrado,
+          IdEstado: idEstadoFiltrado ? Number(idEstadoFiltrado) : undefined,
+        };
+        const response = await axios.post(`${config.apiUrl}/servicio/filtrar`, filtros, {
+          headers: { "Content-Type": "application/json" }
+        });
+        console.log('Respuesta paginada:', response.data); // Log para depuración
+        setServicios(response.data.items);
+        setTotalPages(response.data.totalPages);
 
         const estadosResponse = await axios.get(`${config.apiUrl}/estadoservicio`);
         setEstados(estadosResponse.data);
@@ -67,7 +87,10 @@ export default function ListaServicios() {
     };
 
     fetchData();
-  }, []);
+  }, [page, ordenBuscado, tipoServicioFiltrado, fechaRecibidoFiltrado, estadoFiltrado, tecnicoFiltrado, tipoEquipoFiltrado, idEstadoFiltrado]);
+
+  // El filtrado local ya no es necesario, los datos vienen filtrados del backend
+  // Usar directamente servicios para renderizar la tabla
 
   const buscador = (e) => {
     setOrdenBuscado(e.target.value)
@@ -90,8 +113,6 @@ export default function ListaServicios() {
     setTecnicoFiltrado(e.target.value);
   };
 
-  //Metodos de filtrado
-  let resultado = []
 
   const handleCloseDialogoCancelar =  ()  => {
     setOpenDialogo(false);
@@ -106,10 +127,7 @@ export default function ListaServicios() {
         IdEstado:nuevoEstado,
         FechaFinalizado: ' '
       };
-      
       await axios.put(`${config.apiUrl}/servicio/ModificarEstado/${id}`, data);
-      
-      
       setServicios((prevServicios) => {
         return prevServicios.map((servicio) =>
           servicio.NumeroOrden === id
@@ -117,19 +135,12 @@ export default function ListaServicios() {
             : servicio
         );
       });
-
-      
-
       if (nuevoEstado === 4) {
         const numCli = clientes.find((ci) => ci.CI === CICliente)?.Telefono;
         handleOpenDialogo(numCli);
-        setNumeroCliente(numCli)
-        setBloquearEstado(true);
-               
+        setNumeroCliente(numCli);
+        // Eliminado setBloquearEstado, no está definido
       }
-      
-      
-   
     } catch (error) {
       console.error('Error al guardar el estado:', error);
     }
@@ -203,32 +214,6 @@ export default function ListaServicios() {
 
 
   };
-
-  if (!ordenBuscado) {
-    resultado = servicios
-  } else {
-    resultado = servicios.filter((dato) =>
-      dato.NumeroOrden.toString().includes(ordenBuscado) ||
-      dato.CICliente.toString().includes(ordenBuscado)||
-      dato.NombreCliente.toString().toLowerCase().includes(ordenBuscado.toLowerCase())
-    )
-  }
-
-  if (tipoServicioFiltrado) {
-    resultado = resultado.filter((dato) => dato.TipoServicio && tiposServicios.find((tipo) => tipo.IdTipoServicio === dato.TipoServicio)?.NombreServicio === tipoServicioFiltrado);
-  }
-
-  if (fechaRecibidoFiltrado) {
-    resultado = resultado.filter((dato) => dato.FechaRecibido === fechaRecibidoFiltrado);
-  }
-
-  if (estadoFiltrado) {
-    resultado = resultado.filter((dato) => dato.IdEstado && estados.find((estado) => estado.IdEstado === dato.IdEstado)?.Estado === estadoFiltrado);
-  }
-
-  if (tecnicoFiltrado) {
-    resultado = resultado.filter((dato) => dato.Tecnico && tecnicos.find((tecnico) => tecnico.IdEmpleado === dato.Tecnico)?.NombreEmpleado === tecnicoFiltrado);
-  }
 
   const handleDelete = (NumeroOrden) => {
     if (window.confirm("¿Seguro que deseas eliminar este registro?")) {
@@ -397,6 +382,32 @@ export default function ListaServicios() {
             />
           </Grid>
         </Grid>
+        <Grid container spacing={2}>
+          <Grid item xs={3}>
+            <TextField
+              sx={{ mb: 4 }}
+              label='Tipo de Equipo'
+              type="text"
+              name="TipoEquipo"
+              size="small"
+              fullWidth
+              value={tipoEquipoFiltrado}
+              onChange={e => setTipoEquipoFiltrado(e.target.value)}
+            />
+          </Grid>
+          {/* <Grid item xs={3}>
+            <TextField
+              sx={{ mb: 4 }}
+              label='ID Estado'
+              type="text"
+              name="IdEstado"
+              size="small"
+              fullWidth
+              value={idEstadoFiltrado}
+              onChange={e => setIdEstadoFiltrado(e.target.value)}
+            />
+          </Grid> */}
+        </Grid>
 
       </Container>
 
@@ -415,54 +426,59 @@ export default function ListaServicios() {
           </TableRow>
         </TableHead>
         <TableBody>
-          {resultado.map(servicio => (
-            <StyledTableRow key={servicio.NumeroOrden}>
-              <StyledTableCell >{servicio.NumeroOrden}</StyledTableCell >
-              <StyledTableCell >{servicio.CICliente}</StyledTableCell >
-              <StyledTableCell >{servicio.NombreCliente}</StyledTableCell >
-              <StyledTableCell >{servicio.TrabajoARealizar}</StyledTableCell >
-              <StyledTableCell >{servicio.FechaRecibido}</StyledTableCell >
-              <StyledTableCell >{servicio.Tecnico && tecnicos.find((empleado) => empleado.IdEmpleado === servicio.Tecnico)?.NombreEmpleado}</StyledTableCell >
-              <StyledTableCell >{servicio.TipoServicio && tiposServicios.find((tiposervicio) => tiposervicio.IdTipoServicio === servicio.TipoServicio)?.NombreServicio}</StyledTableCell >
+          {servicios.length === 0 ? (
+            <TableRow>
+              <TableCell colSpan={9} align="center">No hay elementos para esta página.</TableCell>
+            </TableRow>
+          ) : (
+            servicios.map(servicio => (
+              <StyledTableRow key={servicio.NumeroOrden}>
+                <StyledTableCell >{servicio.NumeroOrden}</StyledTableCell >
+                <StyledTableCell >{servicio.CICliente}</StyledTableCell >
+                <StyledTableCell >{servicio.NombreCliente}</StyledTableCell >
+                <StyledTableCell >{servicio.TrabajoARealizar}</StyledTableCell >
+                <StyledTableCell >{servicio.FechaRecibido}</StyledTableCell >
+                <StyledTableCell >{servicio.Tecnico && tecnicos.find((empleado) => empleado.IdEmpleado === servicio.Tecnico)?.NombreEmpleado}</StyledTableCell >
+                <StyledTableCell >{servicio.TipoServicio && tiposServicios.find((tiposervicio) => tiposervicio.IdTipoServicio === servicio.TipoServicio)?.NombreServicio}</StyledTableCell >
 
 
-              <StyledTableCell>
-                <Select size="small" variant="standard"
-                  value={servicio.IdEstado}
-                  onChange={(e) => handleEditEstado(servicio.NumeroOrden,servicio.CICliente, e.target.value)}
-                >
-                  {estados.map((estado) => (
-                    <MenuItem key={estado.IdEstado} value={estado.IdEstado}>
-                      {estado.Estado}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </StyledTableCell>
-              <StyledTableCell>
-                <Box>
-                  <IconButton onClick={() => mostrarDetallesServicio(servicio)}>
-                    <SearchIcon sx={{ paddingRight: '2px' }} />
-                  </IconButton>
-                <Link to={`/detalleServicio/${servicio.NumeroOrden}`}>
-                  <IconButton>                 
-                    <EditIcon onClick={() => editarServicio(servicio)} sx={{ paddingRight: '2px' }} />
-                  </IconButton>
-                </Link>
-                <Link>
-                  <IconButton>                 
-                    <WhatsApp onClick={() => enviarWhatsApp(servicio)} sx={{ paddingRight: '2px' }} />
-                  </IconButton>
-                </Link>     
-                     <IconButton onClick={() => handlePrint(servicio)}>
-                    <PrintIcon />
-                  </IconButton>                 
-                  <IconButton onClick={() => handleDelete(servicio.NumeroOrden)}>
-                    <DeleteIcon />
-                  </IconButton>
-                </Box>
-              </StyledTableCell>
-            
-              <Dialog
+                <StyledTableCell>
+                  <Select size="small" variant="standard"
+                    value={servicio.IdEstado}
+                    onChange={(e) => handleEditEstado(servicio.NumeroOrden,servicio.CICliente, e.target.value)}
+                  >
+                    {estados.map((estado) => (
+                      <MenuItem key={estado.IdEstado} value={estado.IdEstado}>
+                        {estado.Estado}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </StyledTableCell>
+                <StyledTableCell>
+                  <Box>
+                    <IconButton onClick={() => mostrarDetallesServicio(servicio)}>
+                      <SearchIcon sx={{ paddingRight: '2px' }} />
+                    </IconButton>
+                  <Link to={`/detalleServicio/${servicio.NumeroOrden}`}>
+                    <IconButton>                 
+                      <EditIcon onClick={() => editarServicio(servicio)} sx={{ paddingRight: '2px' }} />
+                    </IconButton>
+                  </Link>
+                  <Link>
+                    <IconButton>                 
+                      <WhatsApp onClick={() => enviarWhatsApp(servicio)} sx={{ paddingRight: '2px' }} />
+                    </IconButton>
+                  </Link>     
+                       <IconButton onClick={() => handlePrint(servicio)}>
+                      <PrintIcon />
+                    </IconButton>                 
+                    <IconButton onClick={() => handleDelete(servicio.NumeroOrden)}>
+                      <DeleteIcon />
+                    </IconButton>
+                  </Box>
+                </StyledTableCell>
+              
+                <Dialog
         open={openDialogo}
         onClose={handleCloseDialogo}
         aria-labelledby="alert-dialog-title"
@@ -492,10 +508,11 @@ export default function ListaServicios() {
 
 
 
-            </StyledTableRow >
-          ))}
+              </StyledTableRow >
+            ))
+          )}
         </TableBody>
-  <Modal
+        <Modal
                 open={open}
                 onClose={handleClose}
                 aria-labelledby="modal-modal-title"
@@ -552,6 +569,15 @@ export default function ListaServicios() {
               </Modal>
 
       </Table >
+      {/* PAGINACIÓN */}
+      <Box display="flex" justifyContent="center" sx={{ mt: 2, mb: 2 }}>
+        <Pagination
+          count={totalPages}
+          page={page}
+          onChange={(e, value) => setPage(value)}
+          color="primary"
+        />
+      </Box>
     </TableContainer>
   );
 }
