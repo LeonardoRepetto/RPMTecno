@@ -382,33 +382,6 @@ export default function ListaServicios() {
             />
           </Grid>
         </Grid>
-        <Grid container spacing={2}>
-          <Grid item xs={3}>
-            <TextField
-              sx={{ mb: 4 }}
-              label='Tipo de Equipo'
-              type="text"
-              name="TipoEquipo"
-              size="small"
-              fullWidth
-              value={tipoEquipoFiltrado}
-              onChange={e => setTipoEquipoFiltrado(e.target.value)}
-            />
-          </Grid>
-          {/* <Grid item xs={3}>
-            <TextField
-              sx={{ mb: 4 }}
-              label='ID Estado'
-              type="text"
-              name="IdEstado"
-              size="small"
-              fullWidth
-              value={idEstadoFiltrado}
-              onChange={e => setIdEstadoFiltrado(e.target.value)}
-            />
-          </Grid> */}
-        </Grid>
-
       </Container>
 
       <Table size="small">
